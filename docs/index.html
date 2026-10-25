@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/style.css?v=7">
+  <link rel="stylesheet" href="./static/css/style.css?v=12">
 </head>
 <body>
 
@@ -309,6 +309,52 @@
     </div>
   </section>
 
+  <!-- ======================= SYNTHETIC SCENES (collapsed) ======================= -->
+  <!-- Secondary material referenced from the Supp. Mat.; opens on click or via #synthetic.
+       Videos only load once opened (managed by static/js/index.js). -->
+  <section class="section synthetic-section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <details class="synthetic" id="synthetic">
+            <summary class="synthetic-summary">
+              <span class="synthetic-summary-label">Synthetic scenes and other phenomena</span>
+              <span class="icon is-small synthetic-chevron" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+            </summary>
+            <div class="synthetic-body">
+              <div class="synthetic-group">
+                <div class="comparison-controls synthetic-controls" role="group" aria-label="Fire">
+                  <span class="control-label">Fire</span>
+                  <div class="buttons has-addons">
+                    <button class="button is-small is-selected is-dark" type="button" data-src="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/synth/fire_classroom.mp4" aria-pressed="true">Classroom</button>
+                    <button class="button is-small" type="button" data-src="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/synth/fire_junkshop.mp4" aria-pressed="false">Junkshop</button>
+                    <button class="button is-small" type="button" data-src="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/synth/fire_monk.mp4" aria-pressed="false">Monk</button>
+                  </div>
+                </div>
+                <figure class="synthetic-item">
+                  <video muted loop playsinline preload="none"></video>
+                </figure>
+              </div>
+              <div class="synthetic-group">
+                <div class="comparison-controls synthetic-controls" role="group" aria-label="Other phenomena">
+                  <span class="control-label">Other phenomena</span>
+                  <div class="buttons has-addons">
+                    <button class="button is-small is-selected is-dark" type="button" data-src="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/synth/smoke.mp4" aria-pressed="true">Smoke</button>
+                    <button class="button is-small" type="button" data-src="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/synth/waterfall.mp4" aria-pressed="false">Waterfall</button>
+                    <button class="button is-small" type="button" data-src="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/synth/rain.mp4" aria-pressed="false">Rain</button>
+                  </div>
+                </div>
+                <figure class="synthetic-item">
+                  <video muted loop playsinline preload="none"></video>
+                </figure>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============================ CITATION ============================ -->
   <section class="section" id="citation">
     <div class="container is-max-desktop">
@@ -346,6 +392,6 @@
     </div>
   </footer>
 
-  <script src="./static/js/index.js?v=3"></script>
+  <script src="./static/js/index.js?v=6"></script>
 </body>
 </html>

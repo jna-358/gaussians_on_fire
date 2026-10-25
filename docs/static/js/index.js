@@ -52,6 +52,107 @@ document.addEventListener('DOMContentLoaded', function () {
     update(); // initial load (scene 1, first baseline)
   }
 
+  // ==== Synthetic scenes: collapsed section, one strip per group with a toggle ====
+  const synth = document.getElementById('synthetic');
+  if (synth) {
+    const PANELS = 5;   // each clip is a horizontal strip of 5 equal panels
+    const onScreen = new Set();
+    function play(v) { const p = v.play(); if (p && p.catch) p.catch(function () {}); }
+
+    function draw(v, force) {
+      if (v.readyState < 2 || (!force && v.currentTime === v._last)) return;
+      v._last = v.currentTime;
+      const pw = v.videoWidth / PANELS, h = v.videoHeight;
+      v._ctx.forEach(function (ctx, i) {
+        ctx.drawImage(v, i * pw, 0, pw, h, 0, 0, ctx.canvas.width, ctx.canvas.height);
+      });
+    }
+
+    let raf = null;
+    function loop() {
+      onScreen.forEach(function (v) { if (!v.paused) draw(v); });
+      raf = onScreen.size ? requestAnimationFrame(loop) : null;
+    }
+    function kick() { if (!raf && onScreen.size) raf = requestAnimationFrame(loop); }
+
+    // Each group: a button toggle + one video, split into PANELS canvases
+    // (one decoder per group, panels can never drift apart).
+    const groups = Array.prototype.slice.call(synth.querySelectorAll('.synthetic-group')).map(function (g) {
+      const v = g.querySelector('video');
+      const fig = v.closest('figure');
+      const buttons = Array.prototype.slice.call(g.querySelectorAll('button[data-src]'));
+      const row = document.createElement('div');
+      row.className = 'synthetic-panels';
+      v._ctx = [];
+      for (let i = 0; i < PANELS; i++) {
+        const c = document.createElement('canvas');
+        c.className = 'synthetic-panel';
+        c.width = 360; c.height = 640;   // native panel size of the encodes
+        row.appendChild(c);
+        v._ctx.push(c.getContext('2d'));
+      }
+      fig.insertBefore(row, v);
+      fig.classList.add('is-split');
+      v._last = -1;
+      v.addEventListener('loadeddata', function () {
+        draw(v, true);
+        if (synth.open && onScreen.has(v)) { play(v); kick(); }
+      });
+
+      const grp = { v: v, fig: fig, buttons: buttons, src: (buttons[0] || {}).dataset.src };
+      function load() {
+        if (v.getAttribute('src') === grp.src) return;
+        v.preload = 'auto';
+        v.setAttribute('src', grp.src);
+        v.load();
+      }
+      grp.load = load;
+
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (grp.src === b.dataset.src) return;
+          buttons.forEach(function (o) {
+            const on = o === b;
+            o.classList.toggle('is-dark', on);
+            o.classList.toggle('is-selected', on);
+            o.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          grp.src = b.dataset.src;
+          load();
+        });
+      });
+      return grp;
+    });
+
+    // Only decode the strips that are actually on screen while the section is open.
+    const figToVid = new Map(groups.map(function (g) { return [g.fig, g.v]; }));
+    const sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        const v = figToVid.get(e.target);
+        if (e.isIntersecting) { onScreen.add(v); if (synth.open && v.readyState >= 2) { play(v); kick(); } }
+        else { onScreen.delete(v); v.pause(); }
+      });
+    }, { rootMargin: '100px' });
+
+    synth.addEventListener('toggle', function () {
+      if (synth.open) {
+        groups.forEach(function (g) { g.load(); sio.observe(g.fig); });
+      } else {
+        groups.forEach(function (g) { g.v.pause(); sio.unobserve(g.fig); });
+        onScreen.clear();
+      }
+    });
+
+    // Deep link from the paper: .../#synthetic opens the section and scrolls to it.
+    function openFromHash() {
+      if (location.hash !== '#synthetic') return;
+      synth.open = true;
+      synth.scrollIntoView({ block: 'start' });
+    }
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+  }
+
   // ==== Dataset gallery: thumbnail wall + synchronized triptych lightbox ====
   const dgrid = document.getElementById('dataset-grid');
   const lightbox = document.getElementById('dataset-lightbox');

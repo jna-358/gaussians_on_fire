@@ -411,6 +411,110 @@ body {
   .dataset-triptych figcaption { font-size: 0.7rem; }
 }
 
+/* ==== Synthetic scenes (collapsed secondary section) ==== */
+/* Deliberately quiet: reads like the .video-aside link until opened. */
+.synthetic-section {
+  padding-top: 0.5rem;
+}
+
+.synthetic-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  list-style: none;                 /* drop the default disclosure triangle */
+  cursor: pointer;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 0.9rem;
+  color: #767676;                   /* muted, still >= 4.5:1 on white */
+  padding: 0.5rem 0;
+  border-top: 1px solid #ededed;
+  border-bottom: 1px solid #ededed;
+  transition: color 0.15s ease;
+}
+.synthetic-summary::-webkit-details-marker {
+  display: none;
+}
+.synthetic-summary:hover {
+  color: #363636;
+}
+.synthetic-summary:focus-visible {
+  outline: 2px solid #ff6a00;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.synthetic-chevron {
+  font-size: 0.7rem;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.synthetic[open] .synthetic-chevron {
+  transform: rotate(180deg);
+}
+.synthetic[open] .synthetic-summary {
+  color: #363636;
+  border-bottom-color: transparent;
+}
+
+.synthetic-body {
+  padding-top: 0.75rem;
+}
+
+.synthetic-group + .synthetic-group {
+  margin-top: 2rem;
+}
+
+.synthetic-controls {
+  align-items: center;              /* label centred against the button group */
+  gap: 0.5rem 0.75rem;
+  margin: 0 0 0.75rem;              /* tighter than the comparison controls */
+}
+
+.synthetic-item {
+  margin: 0;
+}
+
+.synthetic-item video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1800 / 640;         /* 5-panel strip; reserve space before load */
+  background: #111;
+  border-radius: 8px;
+}
+
+/* Split view (set up by index.js): the strip's 5 panels as separate tiles.
+   The source video stays in the DOM (it feeds the canvases) but is not shown. */
+.synthetic-item {
+  position: relative;
+}
+.synthetic-item.is-split video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.synthetic-panels {
+  display: flex;
+  gap: 0.4rem;
+}
+.synthetic-panel {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 360 / 640;
+  background: #111;
+  border: 2px solid transparent;    /* same dark frame as the dataset/comparison videos */
+  border-radius: 8px;
+}
+@media (max-width: 600px) {
+  .synthetic-panels { gap: 0.2rem; }
+  .synthetic-panel { border-radius: 4px; }
+}
+
 .footer {
   padding-top: 2rem;
   padding-bottom: 2rem;
