@@ -52,8 +52,8 @@ document.addEventListener('DOMContentLoaded', function () {
     update(); // initial load (scene 1, first baseline)
   }
 
-  // ==== Synthetic scenes: collapsed section, one strip per group with a toggle ====
-  const synth = document.getElementById('synthetic');
+  // ==== Additional results: collapsed section, one strip per group with a selector ====
+  const synth = document.getElementById('more-results');
   if (synth) {
     const PANELS = 5;   // each clip is a horizontal strip of 5 equal panels
     const onScreen = new Set();
@@ -75,12 +75,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     function kick() { if (!raf && onScreen.size) raf = requestAnimationFrame(loop); }
 
-    // Each group: a button toggle + one video, split into PANELS canvases
+    // Each group: a button toggle or a <select> + one video, split into PANELS canvases
     // (one decoder per group, panels can never drift apart).
     const groups = Array.prototype.slice.call(synth.querySelectorAll('.synthetic-group')).map(function (g) {
       const v = g.querySelector('video');
       const fig = v.closest('figure');
       const buttons = Array.prototype.slice.call(g.querySelectorAll('button[data-src]'));
+      const select = g.querySelector('select');
       const row = document.createElement('div');
       row.className = 'synthetic-panels';
       v._ctx = [];
@@ -99,7 +100,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (synth.open && onScreen.has(v)) { play(v); kick(); }
       });
 
-      const grp = { v: v, fig: fig, buttons: buttons, src: (buttons[0] || {}).dataset.src };
+      const grp = { v: v, fig: fig, src: select ? select.value : buttons[0].dataset.src };
       function load() {
         if (v.getAttribute('src') === grp.src) return;
         v.preload = 'auto';
@@ -121,33 +122,45 @@ document.addEventListener('DOMContentLoaded', function () {
           load();
         });
       });
+      if (select) {
+        select.addEventListener('change', function () { grp.src = select.value; load(); });
+      }
       return grp;
     });
 
-    // Only decode the strips that are actually on screen while the section is open.
-    const figToVid = new Map(groups.map(function (g) { return [g.fig, g.v]; }));
+    // Load a group's clip only once it scrolls near the viewport, and only
+    // decode the strips that are actually on screen while the section is open.
+    const figToGrp = new Map(groups.map(function (g) { return [g.fig, g]; }));
     const sio = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        const v = figToVid.get(e.target);
-        if (e.isIntersecting) { onScreen.add(v); if (synth.open && v.readyState >= 2) { play(v); kick(); } }
-        else { onScreen.delete(v); v.pause(); }
+        const g = figToGrp.get(e.target), v = g.v;
+        if (e.isIntersecting) {
+          onScreen.add(v);
+          if (!synth.open) return;
+          g.load();
+          if (v.readyState >= 2) { play(v); kick(); }
+        } else { onScreen.delete(v); v.pause(); }
       });
-    }, { rootMargin: '100px' });
+    }, { rootMargin: '200px' });
 
     synth.addEventListener('toggle', function () {
       if (synth.open) {
-        groups.forEach(function (g) { g.load(); sio.observe(g.fig); });
+        groups.forEach(function (g) { sio.observe(g.fig); });
       } else {
         groups.forEach(function (g) { g.v.pause(); sio.unobserve(g.fig); });
         onScreen.clear();
       }
     });
 
-    // Deep link from the paper: .../#synthetic opens the section and scrolls to it.
+    // Deep links from the paper open the section and scroll to the group:
+    // #more-results, #real-world, #synthetic-fire, #other-phenomena (#synthetic = alias).
+    const ALIAS = { synthetic: 'synthetic-fire' };
     function openFromHash() {
-      if (location.hash !== '#synthetic') return;
+      const id = location.hash.slice(1);
+      const target = document.getElementById(ALIAS[id] || id);
+      if (!target || !(target === synth || synth.contains(target))) return;
       synth.open = true;
-      synth.scrollIntoView({ block: 'start' });
+      target.scrollIntoView({ block: 'start' });
     }
     openFromHash();
     window.addEventListener('hashchange', openFromHash);

@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/style.css?v=12">
+  <link rel="stylesheet" href="./static/css/style.css?v=15">
 </head>
 <body>
 
@@ -309,22 +309,52 @@
     </div>
   </section>
 
-  <!-- ======================= SYNTHETIC SCENES (collapsed) ======================= -->
-  <!-- Secondary material referenced from the Supp. Mat.; opens on click or via #synthetic.
+  <!-- ======================= ADDITIONAL RESULTS (collapsed) ======================= -->
+  <!-- Secondary material referenced from the Supp. Mat.; opens on click or via a deep link
+       (#more-results, #real-world, #synthetic-fire, #other-phenomena; #synthetic = alias).
        Videos only load once opened (managed by static/js/index.js). -->
   <section class="section synthetic-section">
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column is-four-fifths">
-          <details class="synthetic" id="synthetic">
+          <details class="synthetic" id="more-results">
             <summary class="synthetic-summary">
-              <span class="synthetic-summary-label">Synthetic scenes and other phenomena</span>
+              <span class="synthetic-summary-label">Additional results</span>
               <span class="icon is-small synthetic-chevron" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
             </summary>
             <div class="synthetic-body">
-              <div class="synthetic-group">
-                <div class="comparison-controls synthetic-controls" role="group" aria-label="Fire">
-                  <span class="control-label">Fire</span>
+              <div class="synthetic-group" id="real-world">
+                <div class="comparison-controls synthetic-controls">
+                  <label class="control-label" for="real-scene-select">Real-world fire</label>
+                  <div class="select is-small">
+                    <select id="real-scene-select">
+                        <option value="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/real/scene_01.mp4">Scene 1</option>
+                        <option value="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/real/scene_02.mp4">Scene 2</option>
+                        <option value="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/real/scene_03.mp4">Scene 3</option>
+                        <option value="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/real/scene_04.mp4">Scene 4</option>
+                        <option value="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/real/scene_05.mp4">Scene 5</option>
+                        <option value="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/real/scene_06.mp4">Scene 6</option>
+                        <option value="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/real/scene_07.mp4">Scene 7</option>
+                        <option value="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/real/scene_08.mp4">Scene 8</option>
+                        <option value="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/real/scene_09.mp4">Scene 9</option>
+                        <option value="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/real/scene_10.mp4">Scene 10</option>
+                        <option value="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/real/scene_11.mp4">Scene 11</option>
+                        <option value="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/real/scene_12.mp4">Scene 12</option>
+                        <option value="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/real/scene_13.mp4">Scene 13</option>
+                        <option value="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/real/scene_14.mp4">Scene 14</option>
+                        <option value="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/real/scene_15.mp4">Scene 15</option>
+                        <option value="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/real/scene_16.mp4">Scene 16</option>
+                        <option value="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/real/scene_17.mp4">Scene 17</option>
+                    </select>
+                  </div>
+                </div>
+                <figure class="synthetic-item">
+                  <video muted loop playsinline preload="none"></video>
+                </figure>
+              </div>
+              <div class="synthetic-group" id="synthetic-fire">
+                <div class="comparison-controls synthetic-controls" role="group" aria-label="Synthetic fire">
+                  <span class="control-label">Synthetic fire</span>
                   <div class="buttons has-addons">
                     <button class="button is-small is-selected is-dark" type="button" data-src="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/synth/fire_classroom.mp4" aria-pressed="true">Classroom</button>
                     <button class="button is-small" type="button" data-src="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/synth/fire_junkshop.mp4" aria-pressed="false">Junkshop</button>
@@ -335,9 +365,9 @@
                   <video muted loop playsinline preload="none"></video>
                 </figure>
               </div>
-              <div class="synthetic-group">
-                <div class="comparison-controls synthetic-controls" role="group" aria-label="Other phenomena">
-                  <span class="control-label">Other phenomena</span>
+              <div class="synthetic-group" id="other-phenomena">
+                <div class="comparison-controls synthetic-controls" role="group" aria-label="Synthetic other phenomena">
+                  <span class="control-label">Synthetic other phenomena</span>
                   <div class="buttons has-addons">
                     <button class="button is-small is-selected is-dark" type="button" data-src="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/synth/smoke.mp4" aria-pressed="true">Smoke</button>
                     <button class="button is-small" type="button" data-src="https://r2.nazarenus.dev/gaussians_on_fire/docs/videos/synth/waterfall.mp4" aria-pressed="false">Waterfall</button>
@@ -392,6 +422,6 @@
     </div>
   </footer>
 
-  <script src="./static/js/index.js?v=6"></script>
+  <script src="./static/js/index.js?v=8"></script>
 </body>
 </html>

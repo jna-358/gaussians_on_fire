@@ -460,6 +460,11 @@ body {
   padding-top: 0.75rem;
 }
 
+.synthetic-group,
+.synthetic {
+  scroll-margin-top: 1.25rem;       /* deep links land with some air above */
+}
+
 .synthetic-group + .synthetic-group {
   margin-top: 2rem;
 }
@@ -468,6 +473,11 @@ body {
   align-items: center;              /* label centred against the button group */
   gap: 0.5rem 0.75rem;
   margin: 0 0 0.75rem;              /* tighter than the comparison controls */
+}
+/* Bulma fixes .select.is-small at 2.5em while the <select> inside is taller;
+   let the wrapper grow so the dropdown keeps the same gap as the buttons. */
+.synthetic-controls .select {
+  height: auto;
 }
 
 .synthetic-item {
